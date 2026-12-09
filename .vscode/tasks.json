@@ -28,7 +28,7 @@
             "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/Taschenrechners"
+                "cwd": "${workspaceFolder}/Programs/Drehgeber"
             },
             "args": [
                 "erase",
@@ -45,7 +45,7 @@
             "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/Taschenrechners"
+                "cwd": "${workspaceFolder}/Programs/Drehgeber"
             },
             "args": [
                 "load",
@@ -61,7 +61,7 @@
             "type": "cmsis-csolution.pyocd",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/Taschenrechners"
+                "cwd": "${workspaceFolder}/Programs/Drehgeber"
             },
             "args": [
                 "gdbserver",
@@ -91,7 +91,7 @@
             "type": "shell",
             "command": "pyocd",
             "options": {
-                "cwd": "${workspaceFolder}/Programs/Taschenrechners",
+                "cwd": "${workspaceFolder}/Programs/Drehgeber",
                 "shell": {
                     "executable": "/bin/bash",
                     "args": [

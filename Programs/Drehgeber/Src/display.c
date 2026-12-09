@@ -20,7 +20,7 @@ static int naechstesZeichen = ANZAHL_ZEICHEN;
 //Hilfsfunc Zahl formatieren und #BREITE in den Buffer kopieren
 static void zahlInPuffer(char *puffer, double wert){
     char text[32];
-    snprintf(text, sizeof(text), "10.1f", wert);
+    snprintf(text, sizeof(text), "%10.1f", wert);
     for (int i=0;i< BREITE; i++){
         puffer[i] = text[i];
     }
@@ -90,5 +90,5 @@ bool displayProcess(void){
         naechstesZeichen=ANZAHL_ZEICHEN;
         #endif
 
-        return 0;
+        return true;
 }

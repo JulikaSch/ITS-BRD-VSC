@@ -64,3 +64,16 @@ Test 6: Optimierung
             für optimierte Version
     
 Muss noch! Zeit messen mit 
+
+9.12. Tests
+    Fehler bei anschluss ohne drehgeber.
+        -Winkel/geschwindigkeit glitchen,
+        werden vermutlich regelmäßig resetet
+        -Loop max ohne Display gibt konstant eine Zahl aus, wird nicht resetet
+        -immernoch positv/negativ fehler
+    Fehler bei Anschluss Pico
+        -Geschwindigkeit dauerhaft auf 0
+        -bei hoher geschwindigkeit, bricht Programm ab. //TEST 2
+        -Geschwindigkeit wird nur am Ende angezeigt, nicht durchgängig
+        
+

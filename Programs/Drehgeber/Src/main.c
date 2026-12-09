@@ -70,6 +70,7 @@ int main(void) {
   uint64_t maxLoopMitDisplay = 0;
   uint64_t maxDisplayDauer = 0;
   int messwerteAngezeigt = 0;
+  uint64_t maxSetDauer= 0;//FÜR TEST 2
    
    
   while (1) {
@@ -140,10 +141,19 @@ int main(void) {
       //D22 oder D23
       ledShowDirection(encoderGetDirection());
 
-      //neuer Wert alle 300ms in Puffer schreiben
-     if(calcUpdate(eingabe.zeit,count,encoderGetCountTime())){
+      //neuer Wert alle 300ms in Puffer schreiben, NORMAL, FÜR TEST 2 AUSGEKLAMMERT
+    /* if(calcUpdate(eingabe.zeit,count,encoderGetCountTime())){
       displaySetValues(calcAngle(count), calcGetSpeed());
-     }
+     }*/
+     //FÜR TEST 2, ERROR WENN ZU SCHNELL
+    if(calcUpdate(eingabe.zeit, count, encoderGetCountTime())){
+      uint64_t setStart = inputRead().zeit;
+      displaySetValues(calcAngle(count), calcGetSpeed());
+      uint64_t setDauer = inputRead().zeit - setStart;
+      if(setDauer > maxSetDauer){
+        maxSetDauer = setDauer;
+      }
+      }
     }
 
       
@@ -183,7 +193,11 @@ int main(void) {
       snprintf(text, sizeof(text), "%6lu", (unsigned long)(maxLoopMitDisplay / TICKS_PRO_US));
       lcdGotoXY(19, 9);
       lcdPrintS(text);
- 
+        //3 folgende Zeilen TEST 2
+      snprintf(text, sizeof(text), "%6lu", (unsigned long)(maxSetDauer / TICKS_PRO_US));
+      lcdGotoXY(19,10);
+      lcdPrintS(text);
+
       messwerteAngezeigt = 1;
       letzterLoopNichtZaehlen = 1; // dieser lange Durchlauf zaehlt nicht
     }
